@@ -41,7 +41,7 @@ server {
   include /conf.d/headers.conf;
 
   location / {
-    proxy_pass http://flarum:8080;
+    proxy_pass http://flarum:8888;
     include /conf.d/proxy-params.conf;
   }
 
@@ -69,15 +69,15 @@ ssl_ciphers "ECDHE-RSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-A
 ssl_prefer_server_ciphers on;
 ssl_ecdh_curve secp384r1;
 
-ssl_session_cache shared:SSL:10m;
-ssl_session_timeout 5m;
+ssl_session_cache shared:SSL:20m;
+ssl_session_timeout 15m;
 ssl_session_tickets off;
 ```
 
 **/mnt/docker/nginx/conf/headers.conf :**
 
 ```
-add_header Strict-Transport-Security "max-age=31536000"; # Use with caution
+# add_header Strict-Transport-Security "max-age=31536000"; # Use with caution
 add_header X-Frame-Options SAMEORIGIN;
 add_header X-Content-Type-Options nosniff;
 add_header X-XSS-Protection "1; mode=block";
