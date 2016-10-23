@@ -16,9 +16,7 @@ nginx:
     - /mnt/docker/nginx/certs:/certs
 ```
 
-### Virtuals hosts
-
-#### Postfixadmin
+### Virtual host
 
 ```
 docker exec -ti nginx ngxproxy
